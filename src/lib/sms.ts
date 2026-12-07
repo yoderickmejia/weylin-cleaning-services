@@ -66,11 +66,34 @@ export function toE164(raw: string): string | null {
   return null;
 }
 
-/** First-contact confirmation copy sent to a new lead. */
-export function leadSmsMessage(firstName: string) {
-  const name = firstName.trim();
-  return (
-    `Hello${name ? ` ${name}` : ""}! This is Luis from Weylin Cleaning Services LLC 😊 ` +
-    `Thanks for your request — we'll contact you in a moment.`
-  );
+/** First-contact confirmation copy sent to a new lead, summarizing their request. */
+export function leadSmsMessage(d: {
+  firstName: string;
+  cleaningType: string;
+  bedrooms: string;
+  bathrooms: string;
+  squareFeet?: string;
+}) {
+  const name = d.firstName.trim();
+  const details = [
+    d.cleaningType,
+    d.bedrooms === "Studio" ? "Studio" : d.bedrooms ? `${d.bedrooms} Bedrooms` : "",
+    d.bathrooms ? `${d.bathrooms} Bathrooms` : "",
+    d.squareFeet ? `${d.squareFeet} Sq Ft` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
+  return [
+    `👋 Hello${name ? ` ${name}` : ""},`,
+    ``,
+    `This is Luis from Weylin Cleaning Services LLC`,
+    ``,
+    `Thank you for contacting us!`,
+    `We received your request for a ${details}.`,
+    ``,
+    `Reply to this message, and we'll send you your personalized quote along with everything included in your cleaning.`,
+    ``,
+    `⭐ Our team is already reviewing your request and typically responds within 5–10 minutes during business hours.`,
+  ].join("\n");
 }

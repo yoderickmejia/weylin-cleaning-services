@@ -89,7 +89,13 @@ export async function POST(request: Request) {
   // A failure here must not fail the lead — the email already succeeded.
   await sendLeadSms({
     to: d.phone,
-    content: leadSmsMessage(d.firstName),
+    content: leadSmsMessage({
+      firstName: d.firstName,
+      cleaningType: d.cleaningType,
+      bedrooms: d.bedrooms,
+      bathrooms: d.bathrooms,
+      squareFeet: d.squareFeet,
+    }),
   });
 
   return NextResponse.json({ ok: true });
