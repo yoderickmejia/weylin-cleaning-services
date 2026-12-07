@@ -86,14 +86,11 @@ export async function POST(request: Request) {
   }
 
   // Best-effort confirmation SMS via Quo (OpenPhone) to the lead's phone.
-  // Only when they consented to transactional messages (A2P 10DLC / TCPA).
   // A failure here must not fail the lead — the email already succeeded.
-  if (d.smsTransactional) {
-    await sendLeadSms({
-      to: d.phone,
-      content: leadSmsMessage(d.firstName),
-    });
-  }
+  await sendLeadSms({
+    to: d.phone,
+    content: leadSmsMessage(d.firstName),
+  });
 
   return NextResponse.json({ ok: true });
 }
